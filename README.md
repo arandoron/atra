@@ -2,7 +2,7 @@ Telemetry and tracing of AI agents. Configurations are provided for the followin
 [OpenCode](https://opencode.ai/), [Hermes](https://hermesagent.com/) and
 [OpenClaw](https://openclaw.ai/).
 
-### Usage
+## Usage
 
 Start the [OpenTelemetry](https://opentelemetry.io/) collector for collecting traces and the
 [Jaeger](https://www.jaegertracing.io/) observability backend for inspecting the traces inside
@@ -14,9 +14,9 @@ docker compose up -d
 
 After starting, the Jaeger Web Interface can be accessed at: `http://localhost:16686`.
 
-#### Agent Harnesses
+### Agent Harnesses
 
-##### OpenCode
+#### OpenCode
 
 In order for traces to be sent to the collector, the config for OpenCode inside `opencode.json` has
 to be placed in the root directory OpenCode is executed inside.
@@ -35,7 +35,7 @@ ps aux | grep "[o]pencode"
 pkill -f "opencode serve"
 ```
 
-##### Hermes
+#### Hermes
 
 Hermes has tracing builtin through [NeMo
 Relay](https://hermesagent.com/docs/integrations/nemo-relay). For tracing to work, the config
@@ -56,7 +56,7 @@ again to ensure the new configuration is loaded and used with: `hermes gateway s
 Currently, traces will be sent to both Jaeger (if it is up and running) and the file `events.jsonl`
 inside `/tmp/hermes-relay`.
 
-##### OpenClaw
+#### OpenClaw
 
 In order for tracing to be possible the openclaw plugin `diagnostics-otel` has to be installed and
 enabled:
@@ -101,7 +101,7 @@ the amount of time specified in `flushIntervalMs`). To find the trace with the m
 tool calls inside a span tree, select the "table" view in the Jaeger web UI and sort by amount of
 spans. The traces to look for are called `openclaw: openclaw.message.processed`.
 
-### Traces
+## Traces
 
 The subdirectory `traces` contains exported traces in the form of JSON files. The naming conventions
 is as follow: `<AGENT_NAME>_<OPTIONAL_SHORT_NOTE>_<YYYYMMDD-HHMMSS>_<TRACE_ID>.json`.
