@@ -1,8 +1,12 @@
-Telemetry and tracing of AI agents. Configurations are provided for the following agent harnesses: [OpenCode](https://opencode.ai/), [Hermes](https://hermesagent.com/) and [OpenClaw](https://openclaw.ai/).
+Telemetry and tracing of AI agents. Configurations are provided for the following agent harnesses:
+[OpenCode](https://opencode.ai/), [Hermes](https://hermesagent.com/) and
+[OpenClaw](https://openclaw.ai/).
 
 ### Usage
 
-Start the [OpenTelemetry](https://opentelemetry.io/) collector for collecting traces and the [Jaeger](https://www.jaegertracing.io/) observability backend for inspecting the traces inside docker containers:
+Start the [OpenTelemetry](https://opentelemetry.io/) collector for collecting traces and the
+[Jaeger](https://www.jaegertracing.io/) observability backend for inspecting the traces inside
+docker containers:
 
 ```sh
 docker compose up -d
@@ -17,9 +21,11 @@ After starting, the Jaeger Web Interface can be accessed at: `http://localhost:1
 In order for traces to be sent to the collector, the config for OpenCode inside `opencode.json` has
 to be placed in the root directory OpenCode is executed inside.
 
-The plugin for getting the traces is [opencode-plugin-otel](https://github.com/DEVtheOPS/opencode-plugin-otel).
+The plugin for getting the traces is
+[opencode-plugin-otel](https://github.com/DEVtheOPS/opencode-plugin-otel).
 
-Changing the configuration for plugins of OpenCode requires any running instance of the background server to be stopped, because the config has to be consistent.
+Changing the configuration for plugins of OpenCode requires any running instance of the background
+server to be stopped, because the config has to be consistent.
 
 ```sh
 # find the running process
@@ -62,8 +68,7 @@ openclaw plugins enable diagnostics-otel
 
 Tracing for OpenClaw can be enabled within `~/.openclaw/openclaw.json`.
 
-The relevant additions to
-this configuration are:
+The relevant additions to this configuration are:
 
 ```json
 {
@@ -88,8 +93,15 @@ this configuration are:
 }
 ```
 
-For changes in `~/.openclaw/openclaw.json` to take effect, currently running sessions have to be restarted to use the updated configuration. This can be done using: `openclaw gateway restart`.
+For changes in `~/.openclaw/openclaw.json` to take effect, currently running sessions have to be
+restarted to use the updated configuration. This can be done using: `openclaw gateway restart`.
 
 After using OpenClaw it can sometimes take some time until the spans are sent to Jaeger (at least
-the amount of time specified in `flushIntervalMs`). To find the trace with the model executions
-and tool calls inside a span tree, select the "table" view in the Jaeger web UI and sort by amount of spans. The traces to look for are called `openclaw: openclaw.message.processed`.
+the amount of time specified in `flushIntervalMs`). To find the trace with the model executions and
+tool calls inside a span tree, select the "table" view in the Jaeger web UI and sort by amount of
+spans. The traces to look for are called `openclaw: openclaw.message.processed`.
+
+### Traces
+
+The subdirectory `traces` contains exported traces in the form of JSON files. The naming conventions
+is as follow: `<AGENT_NAME>_<OPTIONAL_SHORT_NOTE>_<YYYYMMDD-HHMMSS>_<TRACE_ID>.json`.
