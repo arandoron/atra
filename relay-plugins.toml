@@ -1,0 +1,30 @@
+version = 1
+
+[[components]]
+kind = "observability"
+enabled = true
+
+[components.config]
+version = 4
+enable_full_payloads = false
+
+[components.config.atof]
+enabled = true
+
+[[components.config.atof.sinks]]
+type = "file"
+output_directory = "/tmp/hermes-relay"
+filename = "events.jsonl"
+mode = "append"
+
+[components.config.opentelemetry]
+enabled = true
+
+[[components.config.opentelemetry.endpoints]]
+type = "openinference"
+endpoint = "http://127.0.0.1:4318/v1/traces"
+transport = "http_binary"
+service_name = "hermes-agent"
+
+[components.config.opentelemetry.endpoints.resource_attributes]
+"openinference.project.name" = "hermes-relay"
