@@ -58,7 +58,7 @@ inside `/tmp/hermes-relay`.
 
 #### OpenClaw
 
-In order for tracing to be possible the openclaw plugin `diagnostics-otel` has to be installed and
+In order for tracing to be possible the OpenClaw plugin `diagnostics-otel` has to be installed and
 enabled:
 
 ```sh
