@@ -94,8 +94,7 @@ restarted to use the updated configuration. This can be done using: `openclaw ga
 
 After using OpenClaw it can sometimes take some time until the spans are sent to Jaeger (at least
 the amount of time specified in `flushIntervalMs`). To find the trace with the model executions and
-tool calls inside a span tree, select the "table" view in the Jaeger web UI and sort by amount of
-spans. The traces to look for are called `openclaw: openclaw.message.processed`.
+tool calls inside a span tree, filter for the span name `openclaw.message.processed`.
 
 ## Traces
 
