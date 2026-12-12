@@ -22,7 +22,7 @@ enabled = true
 
 [[components.config.opentelemetry.endpoints]]
 type = "openinference"
-endpoint = "http://127.0.0.1:4318/v1/traces"
+endpoint = "http://127.0.0.1:4318"
 transport = "http_binary"
 service_name = "hermes"
 
