@@ -78,13 +78,9 @@ The relevant additions to this configuration are:
       "enabled": true,
       "endpoint": "http://localhost:4318",
       "tracesEndpoint": "http://localhost:4318/v1/traces",
-      "metricsEndpoint": "http://localhost:4318/v1/metrics",
-      "logsEndpoint": "http://localhost:4318/v1/logs",
       "protocol": "http/protobuf",
       "serviceName": "openclaw",
       "traces": true,
-      "metrics": true,
-      "logs": true,
       "logsExporter": "otlp",
       "flushIntervalMs": 10000,
       "captureContent": true
